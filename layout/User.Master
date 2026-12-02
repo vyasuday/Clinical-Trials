@@ -1,0 +1,424 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="User.Master.cs" Inherits="Clinical_trials.layout.UserMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PharmaLink - Clinical Discovery & Research Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: #F7F9FB;
+            color: #111827;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .pl-navbar {
+            height: 72px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .pl-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #000000;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .pl-brand-icon {
+            width: 28px;
+            height: 28px;
+            background: #10B981;
+            mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31a2 2 0 0 1-.37 1.17l-6.17 9.83A2 2 0 0 0 5.14 23h13.72a2 2 0 0 0 1.68-2.69l-6.17-9.83A2 2 0 0 1 14 9.31V2"/><path d="M8.5 2h7"/></svg>') no-repeat center;
+            -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31a2 2 0 0 1-.37 1.17l-6.17 9.83A2 2 0 0 0 5.14 23h13.72a2 2 0 0 0 1.68-2.69l-6.17-9.83A2 2 0 0 1 14 9.31V2"/><path d="M8.5 2h7"/></svg>') no-repeat center;
+        }
+        .pl-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .pl-nav-item {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .pl-nav-item a {
+            text-decoration: none;
+            color: #4B5563;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 6px 0;
+            position: relative;
+            display: inline-block;
+            transition: color 0.15s ease;
+        }
+        .pl-nav-item a:hover, .pl-nav-item.active a {
+            color: #000000;
+            font-weight: 600;
+        }
+        .pl-nav-item.active a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #000000;
+            border-radius: 2px;
+        }
+        .pl-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .pl-search-btn {
+            background: #F3F4F6;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #4B5563;
+            transition: background 0.2s;
+        }
+        .pl-search-btn:hover {
+            background: #E5E7EB;
+        }
+        .pl-auth-nav-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .pl-btn-nav-login {
+            color: #374151;
+            background: transparent;
+            border: 1px solid #D1D5DB;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .pl-btn-nav-login:hover {
+            background: #F3F4F6;
+            color: #111827;
+            border-color: #9CA3AF;
+        }
+        .pl-btn-nav-register {
+            background: #000000;
+            color: #FFFFFF;
+            border: 1px solid #000000;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .pl-btn-nav-register:hover {
+            opacity: 0.85;
+        }
+        .pl-user-nav-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .pl-nav-user-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #EEF2FF;
+            color: #4F46E5;
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border: 1px solid #C7D2FE;
+            transition: transform 0.2s;
+        }
+        .pl-nav-user-badge:hover {
+            transform: scale(1.05);
+        }
+        .pl-btn-logout {
+            background: #FFFFFF;
+            color: #DC2626;
+            border: 1px solid #FECACA;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+        .pl-btn-logout:hover {
+            background: #FEF2F2;
+            border-color: #F87171;
+        }
+        .pl-main-wrapper {
+            flex: 1;
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 32px 24px 64px 24px;
+        }
+        .pl-footer {
+            background: #E9ECEF;
+            padding: 36px 48px;
+            margin-top: auto;
+            border-top: 1px solid #DEE2E6;
+        }
+        .pl-footer-logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: #000000;
+            margin-bottom: 8px;
+        }
+        .pl-footer-text {
+            color: #6C757D;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .field-validation-error {
+            color: #DC2626;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 4px;
+            display: block;
+        }
+        .field-validation-success {
+            color: #059669;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 4px;
+            display: block;
+        }
+
+        /* User Medicine Approval Notification Toast / Modal Popup */
+        .pl-notif-toast-overlay {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 100000;
+            max-width: 440px;
+            width: calc(100vw - 48px);
+            animation: slideInNotif 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes slideInNotif {
+            from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .pl-notif-toast-card {
+            background: #FFFFFF;
+            border: 1px solid #10B981;
+            border-left: 6px solid #10B981;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            padding: 20px 22px;
+            position: relative;
+        }
+        .pl-notif-toast-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .pl-notif-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ECFDF5;
+            color: #065F46;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .pl-notif-badge-pill svg {
+            width: 14px;
+            height: 14px;
+        }
+        .pl-notif-close-btn {
+            background: transparent;
+            border: none;
+            color: #9CA3AF;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            transition: color 0.15s;
+            text-decoration: none !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pl-notif-close-btn:hover {
+            color: #111827;
+            background: #F3F4F6;
+        }
+        .pl-notif-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+        .pl-notif-desc {
+            font-size: 13px;
+            color: #4B5563;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+        .pl-notif-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .pl-btn-notif-dismiss {
+            background: #111827;
+            color: #FFFFFF !important;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none !important;
+            display: inline-block;
+            transition: background 0.15s;
+        }
+        .pl-btn-notif-dismiss:hover {
+            background: #374151;
+        }
+        .pl-btn-notif-view {
+            background: #F3F4F6;
+            color: #111827 !important;
+            border: 1px solid #D1D5DB;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none !important;
+            display: inline-block;
+            transition: all 0.15s;
+        }
+        .pl-btn-notif-view:hover {
+            background: #E5E7EB;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header class="pl-navbar">
+            <asp:HyperLink ID="lnkHome" runat="server" NavigateUrl="~/Home.aspx" CssClass="pl-brand">
+                <span class="pl-brand-icon"></span>
+                <span>PharmaLink</span>
+            </asp:HyperLink>
+
+            <ul class="pl-nav-links">
+                <li class="pl-nav-item" id="navMedicines" runat="server">
+                    <asp:HyperLink ID="lnkMedicines" runat="server" NavigateUrl="~/pages/user/Medicines.aspx" Text="Medicines"></asp:HyperLink>
+                </li>
+                <li class="pl-nav-item" id="navDoctors" runat="server">
+                    <asp:HyperLink ID="lnkDoctors" runat="server" NavigateUrl="~/pages/user/Doctors.aspx" Text="Doctors"></asp:HyperLink>
+                </li>
+                <li class="pl-nav-item" id="navScientists" runat="server">
+                    <asp:HyperLink ID="lnkScientists" runat="server" NavigateUrl="~/pages/user/Scientists.aspx" Text="Scientists"></asp:HyperLink>
+                </li>
+                <li class="pl-nav-item" id="navLaboratories" runat="server">
+                    <asp:HyperLink ID="lnkLaboratories" runat="server" NavigateUrl="~/pages/user/Laboratories.aspx" Text="Laboratories"></asp:HyperLink>
+                </li>
+                <li class="pl-nav-item" id="navProfile" runat="server">
+                    <asp:HyperLink ID="lnkProfile" runat="server" NavigateUrl="~/pages/user/Profile.aspx" Text="Profile"></asp:HyperLink>
+                </li>
+            </ul>
+
+            <div class="pl-nav-actions">
+                <!-- Guest Navigation (When Not Logged In) -->
+                <asp:Panel ID="pnlGuest" runat="server" CssClass="pl-auth-nav-group">
+                    <asp:HyperLink ID="lnkNavLogin" runat="server" NavigateUrl="~/pages/user/Login.aspx" CssClass="pl-btn-nav-login" Text="Log In"></asp:HyperLink>
+                    <asp:HyperLink ID="lnkNavRegister" runat="server" NavigateUrl="~/pages/user/Register.aspx" CssClass="pl-btn-nav-register" Text="Get Started"></asp:HyperLink>
+                </asp:Panel>
+
+                <!-- Logged In Navigation (When Logged In) -->
+                <asp:Panel ID="pnlUserLogged" runat="server" Visible="false" CssClass="pl-user-nav-group">
+                    <asp:HyperLink ID="lnkUserAvatar" runat="server" NavigateUrl="~/pages/user/Profile.aspx" CssClass="pl-nav-user-badge" ToolTip="My Profile">
+                        <asp:Literal ID="litNavInitials" runat="server" Text="AR"></asp:Literal>
+                    </asp:HyperLink>
+                    <asp:LinkButton ID="btnLogout" runat="server" CssClass="pl-btn-logout" OnClick="btnLogout_Click" Text="Log out"></asp:LinkButton>
+                </asp:Panel>
+            </div>
+        </header>
+
+        <!-- One-Time Approved Medicine Notification Popup / Toast -->
+        <asp:Panel ID="pnlMedicineApprovedToast" runat="server" Visible="false" CssClass="pl-notif-toast-overlay">
+            <div class="pl-notif-toast-card">
+                <div class="pl-notif-toast-header">
+                    <span class="pl-notif-badge-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>Request Approved</span>
+                    </span>
+                    <asp:LinkButton ID="btnCloseApprovedToast" runat="server" CssClass="pl-notif-close-btn" OnClick="btnDismissApprovedToast_Click" ToolTip="Close">&times;</asp:LinkButton>
+                </div>
+                <div class="pl-notif-title">Your Medicine Request Has Been Approved!</div>
+                <div class="pl-notif-desc">
+                    Good news! Your sample request for <strong><asp:Literal ID="litApprovedMedName" runat="server">Medicine Compound</asp:Literal></strong> has been officially approved by the clinical administrator.
+                </div>
+                <div class="pl-notif-actions">
+                    <asp:HyperLink ID="lnkViewApprovedMed" runat="server" CssClass="pl-btn-notif-view" Text="View Medicine Details"></asp:HyperLink>
+                    <asp:LinkButton ID="btnGotItApprovedToast" runat="server" CssClass="pl-btn-notif-dismiss" OnClick="btnDismissApprovedToast_Click" Text="Got it, thanks!"></asp:LinkButton>
+                </div>
+            </div>
+        </asp:Panel>
+
+        <main class="pl-main-wrapper">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <footer class="pl-footer">
+            <div class="pl-footer-logo">PharmaLink</div>
+            <div class="pl-footer-text">
+                &copy; 2026 PharmaLink Research. All rights reserved.<br />
+                Scientist-advised platform.
+            </div>
+        </footer>
+    </form>
+</body>
+</html>

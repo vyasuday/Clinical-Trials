@@ -1,0 +1,284 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Auth.Master.cs" Inherits="Clinical_trials.layout.AuthMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PharmaLink - Secure Clinical Access</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: #FFFFFF;
+            min-height: 100vh;
+            display: flex;
+        }
+        .pl-auth-wrapper {
+            display: flex;
+            width: 100vw;
+            min-height: 100vh;
+        }
+        /* Left Hero Banner */
+        .pl-auth-hero {
+            flex: 1;
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.4) 0%, rgba(17, 24, 39, 0.85) 100%), 
+                        url('<%= ResolveUrl("~/images/auth_hero.jpg") %>') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 48px;
+            color: #FFFFFF;
+            position: relative;
+        }
+        .pl-auth-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #FFFFFF;
+            font-size: 22px;
+            font-weight: 800;
+        }
+        .pl-auth-brand-icon {
+            width: 26px;
+            height: 26px;
+            background: #34D399;
+            mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31a2 2 0 0 1-.37 1.17l-6.17 9.83A2 2 0 0 0 5.14 23h13.72a2 2 0 0 0 1.68-2.69l-6.17-9.83A2 2 0 0 1 14 9.31V2"/><path d="M8.5 2h7"/></svg>') no-repeat center;
+            -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31a2 2 0 0 1-.37 1.17l-6.17 9.83A2 2 0 0 0 5.14 23h13.72a2 2 0 0 0 1.68-2.69l-6.17-9.83A2 2 0 0 1 14 9.31V2"/><path d="M8.5 2h7"/></svg>') no-repeat center;
+        }
+        .pl-auth-hero-content {
+            max-width: 520px;
+            margin-bottom: 24px;
+        }
+        .pl-auth-hero-title {
+            font-size: 44px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+        }
+        .pl-auth-hero-desc {
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 400;
+        }
+        /* Right Form Area */
+        .pl-auth-form-side {
+            flex: 1;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+        }
+        .pl-auth-card {
+            width: 100%;
+            max-width: 440px;
+        }
+        .pl-auth-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #111827;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+        .pl-auth-subtitle {
+            font-size: 14px;
+            color: #6B7280;
+            line-height: 1.5;
+            margin-bottom: 32px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+        .form-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .form-label-row a {
+            font-size: 13px;
+            color: #2563EB;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .form-label-row a:hover {
+            text-decoration: underline;
+        }
+        .input-with-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            color: #9CA3AF;
+            pointer-events: none;
+            width: 18px;
+            height: 18px;
+        }
+        .toggle-pwd-btn {
+            position: absolute;
+            right: 14px;
+            background: none;
+            border: none;
+            color: #9CA3AF;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .form-control-asp {
+            width: 100%;
+            height: 46px;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            padding: 0 16px 0 42px;
+            font-size: 14px;
+            color: #111827;
+            background: #FFFFFF;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-control-asp.no-icon {
+            padding-left: 16px;
+        }
+        .form-control-asp:focus {
+            border-color: #000000;
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+        }
+        .form-control-asp.input-error {
+            border-color: #DC2626;
+            background: #FEF2F2;
+        }
+        .btn-auth-primary {
+            width: 100%;
+            height: 48px;
+            background: #000000;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: opacity 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-auth-primary:hover {
+            opacity: 0.88;
+        }
+        .btn-auth-blue {
+            background: #0D6EFD;
+        }
+        .btn-auth-blue:hover {
+            background: #0B5ED7;
+        }
+        .auth-footer-text {
+            text-align: center;
+            font-size: 14px;
+            color: #6B7280;
+            margin-top: 28px;
+        }
+        .auth-footer-text a {
+            color: #111827;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .auth-footer-text a:hover {
+            text-decoration: underline;
+        }
+        /* Pure C# Validation Message Labels */
+        .field-validation-error {
+            color: #DC2626;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 6px;
+            display: block;
+        }
+        .alert-box-error {
+            background: #FEF2F2;
+            border: 1px solid #FCA5A5;
+            color: #991B1B;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .alert-box-success {
+            background: #ECFDF5;
+            border: 1px solid #6EE7B7;
+            color: #065F46;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        @media (max-width: 900px) {
+            .pl-auth-wrapper {
+                flex-direction: column;
+            }
+            .pl-auth-hero {
+                min-height: 300px;
+                padding: 32px;
+            }
+            .pl-auth-form-side {
+                padding: 32px 20px;
+            }
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="pl-auth-wrapper">
+            <!-- Left Hero Section -->
+            <div class="pl-auth-hero">
+                <asp:HyperLink ID="lnkAuthHome" runat="server" NavigateUrl="~/Home.aspx" CssClass="pl-auth-brand">
+                    <span class="pl-auth-brand-icon"></span>
+                    <span>PharmaLink</span>
+                </asp:HyperLink>
+                <div class="pl-auth-hero-content">
+                    <h1 class="pl-auth-hero-title">Secure Clinical<br />Access</h1>
+                    <p class="pl-auth-hero-desc">
+                        Welcome to the PharmaLink secure portal. Access critical trial data, compound analytics, and team collaboration tools with clinical precision.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Form Section -->
+            <div class="pl-auth-form-side">
+                <div class="pl-auth-card">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
