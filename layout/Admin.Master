@@ -1,0 +1,273 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="Clinical_trials.layout.AdminMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Portal - Clinical Oversight | PharmaLink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        html, body {
+            background-color: #F8FAFC;
+            color: #111827;
+            min-height: 100vh;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        form#form1 {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+        }
+        .pl-admin-container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+            background-color: #F8FAFC;
+        }
+        /* Sidebar */
+        .pl-admin-sidebar {
+            width: 260px;
+            min-width: 260px;
+            max-width: 260px;
+            background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 32px 16px 24px 16px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+        }
+        .pl-admin-brand {
+            padding: 0 12px 28px 12px;
+        }
+        .pl-admin-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #000000;
+            letter-spacing: -0.5px;
+        }
+        .pl-admin-subtitle {
+            font-size: 13px;
+            color: #6B7280;
+            margin-top: 4px;
+        }
+        .pl-admin-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .pl-admin-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #4B5563;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .pl-admin-link:hover {
+            background: #F1F5F9;
+            color: #000000;
+        }
+        .pl-admin-link.active {
+            background: #34D399;
+            color: #064E3B;
+            font-weight: 700;
+        }
+        .pl-admin-link svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        .pl-admin-bottom-menu {
+            border-top: 1px solid #E2E8F0;
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .pl-admin-logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #4B5563;
+            font-size: 14px;
+            font-weight: 500;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            transition: all 0.2s;
+        }
+        .pl-admin-logout-btn:hover {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+        .pl-admin-logout-btn svg {
+            width: 18px !important;
+            height: 18px !important;
+            min-width: 18px;
+            min-height: 18px;
+            max-width: 18px;
+            max-height: 18px;
+            flex-shrink: 0;
+            stroke-width: 2;
+        }
+        /* Main Content Canvas */
+        .pl-admin-main {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #F8FAFC;
+        }
+        .pl-admin-content {
+            padding: 36px 40px;
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .pl-admin-footer {
+            background: #FFFFFF;
+            padding: 24px 40px;
+            border-top: 1px solid #E2E8F0;
+            margin-top: auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .pl-admin-footer-logo {
+            font-size: 18px;
+            font-weight: 800;
+            color: #000000;
+            margin-bottom: 6px;
+        }
+        .pl-admin-footer-text {
+            color: #6C757D;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        .field-validation-error {
+            color: #DC2626;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 4px;
+            display: block;
+        }
+        .field-validation-success {
+            color: #059669;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 4px;
+            display: block;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="pl-admin-container">
+            <!-- Sidebar -->
+            <aside class="pl-admin-sidebar">
+                <div>
+                    <div class="pl-admin-brand">
+                        <div class="pl-admin-title">Admin Portal</div>
+                        <div class="pl-admin-subtitle">Clinical Oversight</div>
+                    </div>
+                    <ul class="pl-admin-menu">
+                        <li>
+                            <asp:HyperLink ID="lnkDashboard" runat="server" NavigateUrl="~/pages/admin/Dashboard.aspx" CssClass="pl-admin-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                                <span>Dashboard</span>
+                            </asp:HyperLink>
+                        </li>
+                        <li>
+                            <asp:HyperLink ID="lnkUserManagement" runat="server" NavigateUrl="~/pages/admin/UserManagement.aspx" CssClass="pl-admin-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                <span>User Management</span>
+                            </asp:HyperLink>
+                        </li>
+                        <li>
+                            <asp:HyperLink ID="lnkMedicineManagement" runat="server" NavigateUrl="~/pages/admin/MedicineManagement.aspx" CssClass="pl-admin-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path><path d="m8.5 8.5 7 7"></path></svg>
+                                <span>Medicine Management</span>
+                            </asp:HyperLink>
+                        </li>
+                        <li>
+                            <asp:HyperLink ID="lnkDoctorManagement" runat="server" NavigateUrl="~/pages/admin/DoctorManagement.aspx" CssClass="pl-admin-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><path d="M12 11v6"></path><path d="M9 14h6"></path></svg>
+                                <span>Doctor Management</span>
+                            </asp:HyperLink>
+                        </li>
+                        <li>
+                            <asp:HyperLink ID="lnkScientistManagement" runat="server" NavigateUrl="~/pages/admin/ScientistManagement.aspx" CssClass="pl-admin-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31a2 2 0 0 1-.37 1.17l-6.17 9.83A2 2 0 0 0 5.14 23h13.72a2 2 0 0 0 1.68-2.69l-6.17-9.83A2 2 0 0 1 14 9.31V2"/><path d="M8.5 2h7"/></svg>
+                                <span>Scientist Management</span>
+                            </asp:HyperLink>
+                        </li>
+                        <li>
+                            <asp:HyperLink ID="lnkLaboratoryManagement" runat="server" NavigateUrl="~/pages/admin/LaboratoryManagement.aspx" CssClass="pl-admin-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                                <span>Laboratory Management</span>
+                            </asp:HyperLink>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pl-admin-bottom-menu">
+                    <asp:HyperLink ID="lnkAdminProfile" runat="server" NavigateUrl="~/pages/admin/Profile.aspx" CssClass="pl-admin-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span>Admin Profile</span>
+                    </asp:HyperLink>
+                    <asp:LinkButton ID="btnAdminLogout" runat="server" CssClass="pl-admin-logout-btn" OnClick="btnAdminLogout_Click">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        <span>Logout</span>
+                    </asp:LinkButton>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="pl-admin-main">
+                <main class="pl-admin-content">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </main>
+
+                <footer class="pl-admin-footer">
+                    <div class="pl-admin-footer-logo">PharmaLink</div>
+                    <div class="pl-admin-footer-text">
+                        &copy; 2026 PharmaLink Research. All rights reserved.<br />
+                        Scientist-advised platform.
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
