@@ -1,0 +1,232 @@
+================================================================================
+PHARMALINK - CLINICAL TRIALS PLATFORM
+PAGE-BY-PAGE SYSTEM DOCUMENTATION (CONCISE TWO-PARAGRAPH DESCRIPTIONS)
+================================================================================
+
+--------------------------------------------------------------------------------
+1. HOME PAGE & CLINICAL DISCOVERY PORTAL
+File / Route: /Home.aspx
+Associated Image: home page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The PharmaLink home page connects patients and clinicians with ongoing clinical trials and drug research. It highlights key metrics on active studies and partner networks, along with a quick search bar to find trials by medical condition, compound, or location.
+
+Paragraph 2:
+The page groups studies across major areas like oncology, neurology, and cardiology, displaying study phases and lead doctors. Direct buttons guide users to specialist directories, research facilities, and patient registration.
+
+
+--------------------------------------------------------------------------------
+2. PARTICIPANT & INVESTIGATOR SIGN-IN PORTAL
+File / Route: /pages/user/Login.aspx
+Associated Image: login page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The login page provides a secure access point for registered clinical trial participants and site investigators. It verifies account credentials against encrypted records, ensuring sensitive health data remains safe and HIPAA-compliant.
+
+Paragraph 2:
+Users enter their registered email and password, with clear error messages for invalid attempts and a "Remember Me" option for trusted devices. Once authenticated, the portal automatically routes participants to their personal health dashboard.
+
+
+--------------------------------------------------------------------------------
+3. CLINICAL TRIAL PARTICIPANT INTAKE & REGISTRATION
+File / Route: /pages/user/Register.aspx
+Associated Image: register page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The registration page onboards new volunteers wishing to join open clinical research studies. It collects essential demographic and contact details, such as full name, email, birth date, and phone number, needed for study matching.
+
+Paragraph 2:
+The form validates password complexity and checks email availability in real time to prevent duplicate sign-ups. Upon submission, it creates an active user profile, assigns a unique participant code, and logs the user in immediately.
+
+
+--------------------------------------------------------------------------------
+4. SECURE PASSWORD RECOVERY & TWO-FACTOR RESET
+File / Route: /pages/user/ResetPassword.aspx
+Associated Image: reset passowrd.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The password recovery page allows users to regain access to their accounts safely without administrative support. It starts by confirming the user's registered email address before generating a secure, time-sensitive verification code.
+
+Paragraph 2:
+The platform sends the token directly to the user's inbox through an automated mail service. Once verified, the user enters and confirms a new password, updates their account credentials, and returns smoothly to the login screen.
+
+
+--------------------------------------------------------------------------------
+5. PARTICIPANT HEALTH RECORD & ENROLLMENT PROFILE
+File / Route: /pages/user/Profile.aspx
+Associated Image: user profile page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The participant profile page serves as a personal medical overview for volunteers active in clinical trials. It displays patient identity codes, contact details, residential address, and current verification badges in a clear, organized layout.
+
+Paragraph 2:
+Patients can review their active clinical trial protocols alongside prescribed medications, including exact dosages and daily schedules. This single-view setup helps participants track their treatment plans and keep their contact details up to date.
+
+
+--------------------------------------------------------------------------------
+6. CLINICAL INVESTIGATORS & MEDICAL SPECIALISTS DIRECTORY
+File / Route: /pages/user/Doctors.aspx
+Associated Image: doctor list page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+This directory presents a searchable catalog of certified doctors and clinical trial investigators across partner hospitals. Users can quickly filter physicians by medical department, hospital network, or patient availability status.
+
+Paragraph 2:
+Each doctor card highlights credentials, affiliated health centers, practice locations, and real-time status badges like "Accepting Participants." Clicking any card opens a complete clinical dossier with trial history and contact channels.
+
+
+--------------------------------------------------------------------------------
+7. PRINCIPAL INVESTIGATOR CREDENTIALS & ACADEMIC PROFILE
+File / Route: /pages/user/DoctorDetails.aspx
+Associated Image: doctor details page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The doctor details page provides an in-depth profile of a specific trial physician, such as Dr. Sarah Jenkins. It features verified medical credentials, institutional degrees, clinical specialties, and affiliated research wings like the Mayo Clinic.
+
+Paragraph 2:
+The page lists active and completed clinical trials overseen by the doctor, along with key areas of medical expertise. Patients and peers can review published research, clinic addresses, and direct inquiry emails to initiate collaboration.
+
+
+--------------------------------------------------------------------------------
+8. SCIENTIFIC RESEARCH FACULTY & LAB INVESTIGATORS
+File / Route: /pages/user/Scientists.aspx
+Associated Image: scientist list page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The scientists directory highlights the lead biochemists, geneticists, and research faculty behind PharmaLink's drug discovery pipeline. Profiles show institutional affiliations such as CERN and MIT, laboratory codes, and primary scientific disciplines.
+
+Paragraph 2:
+Cards display career experience, publication numbers, citation counts, and collaboration statuses like "Accepting Collaborators." This gives research partners and sponsors a transparent view of available scientific expertise across active programs.
+
+
+--------------------------------------------------------------------------------
+9. SENIOR SCIENTIST DOSSIER & LABORATORY AFFILIATION
+File / Route: /pages/user/ScientistDetails.aspx
+Associated Image: scientist details page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+This page displays the comprehensive research portfolio of an individual scientist, such as Dr. Rosalind Franklin. It features academic background, doctoral degrees, laboratory assignments, and an overview of their molecular discovery work.
+
+Paragraph 2:
+High-visibility metric counters track total citations, active research grants, and published scientific papers. Dedicated sections outline specific research milestones and ongoing laboratory studies, validating the science behind active therapies.
+
+
+--------------------------------------------------------------------------------
+10. BIOSAFETY LEVEL 4 RESEARCH INFRASTRUCTURE & FACILITY
+File / Route: /pages/user/LaboratoryDetails.aspx
+Associated Image: laboratory details page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The laboratory details page showcases certified research facilities such as the Helix Research Lab in Cambridge, MA. It highlights the facility's Level 4 Bio-Safety certification, sterile containment measures, and overall discovery capabilities.
+
+Paragraph 2:
+Visitors can review institutional affiliations, bio-bank storage standards (such as -150°C cryogenic units), and automated screening tools. This provides regulatory boards and trial sponsors with confidence in the facility's technical standards.
+
+
+--------------------------------------------------------------------------------
+11. INVESTIGATIONAL COMPOUND DOSSIER & PHARMACOKINETICS
+File / Route: /pages/user/MedicineDetails.aspx
+Associated Image: medicine details page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The medicine details screen serves as an informational drug profile for investigational compounds such as NeuroVance XR. It outlines drug categories, clinical trial phases (e.g., Phase III), NDC numbers, administration forms, and stock availability.
+
+Paragraph 2:
+Detailed panels explain pharmacological specifications including molecular weight, bioavailability, and metabolic pathways, alongside official boxed warnings. A local inventory table directs doctors and patients to hospital pharmacies with verified stock.
+
+
+--------------------------------------------------------------------------------
+12. CLINICAL TRIAL MEDICATION SAMPLE REQUISITION
+File / Route: Modal Component / Sample Requisition
+Associated Image: request medicine sample card.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+This modal dialog allows authorized medical staff and trial participants to request clinical trial drug samples. It records essential order details, including recipient name, compound identifier, supervising physician, and target protocol.
+
+Paragraph 2:
+Once submitted, the system logs the request with a timestamp, updates warehouse inventory, and sets the order status to "Pending." This ensures full audit compliance and transparent chain-of-custody tracking for trial medications.
+
+
+--------------------------------------------------------------------------------
+13. RESTRICTED CLINICAL OPERATIONS ADMIN GATEWAY
+File / Route: /pages/admin/AdminLogin.aspx
+Associated Image: admin login page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The administrative login screen protects internal operational tools and clinical oversight data from unauthorized access. Styled with a focused dark-navy executive theme, it restricts sign-in exclusively to verified system administrators.
+
+Paragraph 2:
+Credentials are authenticated against a dedicated administrator registry with built-in protections against repeated failed attempts. Successful logins direct leadership straight to the main clinical operations command center.
+
+
+--------------------------------------------------------------------------------
+14. CLINICAL OPERATIONS EXECUTIVE COMMAND CENTER
+File / Route: /pages/admin/Dashboard.aspx
+Associated Image: admin dashboard page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The admin dashboard acts as the primary cockpit for tracking overall trial operations, enrolled patients, and system performance. Top-level metric cards display live counts of registered users, active protocols, and affiliated medical institutions.
+
+Paragraph 2:
+Lower panels organize system alerts by severity (Warning, Success, Info) and provide a live stream of recent platform activities. Quick-launch shortcuts let administrators jump directly to user profiles, physician rosters, and drug records.
+
+
+--------------------------------------------------------------------------------
+15. CHIEF CLINICAL OPERATIONS OFFICER CREDENTIAL MANAGEMENT
+File / Route: /pages/admin/Profile.aspx
+Associated Image: admin profile page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The admin profile page manages the executive account and oversight credentials for administrators such as Dr. Jordan Vance. It showcases staff identification numbers, verified leadership roles, official contact numbers, and security permissions.
+
+Paragraph 2:
+Administrators can update contact channels, adjust emergency notifications, and update their passwords with enforced complexity rules. This keeps administrative credentials current while maintaining strong security standards across the platform.
+
+
+--------------------------------------------------------------------------------
+16. PARTICIPANT REGISTRY & IDENTITY GOVERNANCE
+File / Route: /pages/admin/UserManagement.aspx
+Associated Image: user management page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The user management console gives site coordinators and compliance teams complete oversight of all registered platform accounts. A clean search bar and role filters allow staff to quickly locate participants, analysts, and investigators.
+
+Paragraph 2:
+The data table displays account IDs, emails, roles, locations, and active/pending account statuses with live presence indicators. Action buttons permit administrators to edit profile data, toggle user statuses, and assist with account recovery.
+
+
+--------------------------------------------------------------------------------
+17. CLINICAL MEDICAL STAFF ROSTER & AVAILABILITY ADMINISTRATION
+File / Route: /pages/admin/DoctorManagement.aspx
+Associated Image: doctor management page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The doctor management interface allows clinical operations teams to maintain an updated registry of all trial physicians. Administrators can add new medical staff by entering degrees, hospital affiliations, contact channels, and specialties.
+
+Paragraph 2:
+Staff can dynamically change physician availability (Accepting Participants, Capacity Full, or Reviewing Applications) to update public directories immediately. They can also manage expertise tags and assign doctors to active trial protocols.
+
+
+--------------------------------------------------------------------------------
+18. SCIENTIFIC FACULTY & LABORATORY PROJECT OVERSIGHT
+File / Route: /pages/admin/ScientistManagement.aspx
+Associated Image: scientist management page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+This console manages the directory of scientific researchers, biochemists, and lab leads connected to PharmaLink studies. Coordinators can register faculty, link them to specific laboratory facilities, and document their research specialties.
+
+Paragraph 2:
+The page tracks research productivity including publication counts, active discovery projects, and citation statistics for each researcher. Staff can toggle collaboration statuses and update researcher records as new trial programs launch.
+
+
+--------------------------------------------------------------------------------
+19. INVESTIGATIONAL PHARMACOPEIA & INVENTORY MANAGEMENT
+File / Route: /pages/admin/MedicineManagement.aspx
+Associated Image: medicine management page.png
+--------------------------------------------------------------------------------
+Paragraph 1:
+The medicine management interface serves as the regulatory catalog and stock control hub for all trial compounds. Administrators record new medicines with compound codes, drug categories, National Drug Code numbers, and storage specifications.
+
+Paragraph 2:
+Managers can update clinical trial phases (Phase I through Approved), monitor global inventory numbers, and set availability statuses. They can also link reported side effects and partner dispensing pharmacies to keep supply chains compliant.
+================================================================================
